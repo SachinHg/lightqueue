@@ -1,0 +1,83 @@
+# GoReleaser configuration for LightQueue
+builds:
+  - id: lightqueue
+    binary: lightqueue
+    main: .
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+
+archives:
+  - id: lightqueue
+    name_template: "lightqueue_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE
+      - examples/
+      - DURABILITY.md
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshot:
+  name_template: "{{ .Tag }}-next"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+
+release:
+  github:
+    owner: aetinerio
+    name: lightqueue
+  draft: false
+  prerelease: auto
+  name_template: "LightQueue {{ .Tag }}"
+  header: |
+    ## 🚀 LightQueue {{ .Tag }}
+    
+    A lightweight, high-performance message queue library for Go with SQLite persistence.
+    
+    ### What's New
+  footer: |
+    ### 📦 Installation
+    
+    ```bash
+    go get github.com/aetinerio/lightqueue@{{ .Tag }}
+    ```
+    
+    ### 📖 Documentation
+    
+    - [README](https://github.com/aetinerio/lightqueue#readme)
+    - [Examples](https://github.com/aetinerio/lightqueue/tree/main/examples)
+    - [API Documentation](https://pkg.go.dev/github.com/aetinerio/lightqueue)
+
+dockers:
+  - image_templates:
+      - "aetinerio/lightqueue:{{ .Tag }}"
+      - "aetinerio/lightqueue:latest"
+    dockerfile: Dockerfile
+    build_flag_templates:
+      - --label=org.opencontainers.image.title=LightQueue
+      - --label=org.opencontainers.image.description=A lightweight message queue for Go
+      - --label=org.opencontainers.image.url=https://github.com/aetinerio/lightqueue
+      - --label=org.opencontainers.image.source=https://github.com/aetinerio/lightqueue
+      - --label=org.opencontainers.image.version={{ .Version }}
+      - --label=org.opencontainers.image.created={{ .Date }}
+      - --label=org.opencontainers.image.revision={{ .FullCommit }}
+      - --label=org.opencontainers.image.licenses=MIT
