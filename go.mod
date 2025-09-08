@@ -1,4 +1,4 @@
-module github.com/aetinerio/lightqueue
+module github.com/SachinHg/lightqueue
 
 go 1.21
 

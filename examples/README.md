@@ -246,7 +246,7 @@ After running these examples:
 
 - [Main README](../README.md) - Complete API documentation
 - [Durability Guide](../DURABILITY.md) - Detailed durability configuration
-- [GitHub Repository](https://github.com/aetinerio/lightqueue) - Source code and issues
+- [GitHub Repository](https://github.com/SachinHg/lightqueue) - Source code and issues
 
 ## 🤝 Contributing
 

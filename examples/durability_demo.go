@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/aetinerio/lightqueue"
+	"github.com/SachinHg/lightqueue"
 )
 
 // DurabilityDemo demonstrates different durability configurations

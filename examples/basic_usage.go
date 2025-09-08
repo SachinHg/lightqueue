@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/aetinerio/lightqueue"
+	"github.com/SachinHg/lightqueue"
 )
 
 // BasicUsage demonstrates the fundamental LightQueue operations

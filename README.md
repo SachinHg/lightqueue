@@ -15,7 +15,7 @@ A lightweight, high-performance message queue library for Go with SQLite persist
 ## Installation
 
 ```bash
-go get github.com/aetinerio/lightqueue
+go get github.com/SachinHg/lightqueue
 ```
 
 ## Quick Start
@@ -28,7 +28,7 @@ import (
     "log"
     "time"
     
-    "github.com/aetinerio/lightqueue"
+    "github.com/SachinHg/lightqueue"
 )
 
 func main() {

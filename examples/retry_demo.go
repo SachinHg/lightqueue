@@ -6,7 +6,7 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/aetinerio/lightqueue"
+	"github.com/SachinHg/lightqueue"
 )
 
 // RetryDemo demonstrates retry logic and exponential backoff

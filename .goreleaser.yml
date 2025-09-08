@@ -43,7 +43,7 @@ changelog:
 
 release:
   github:
-    owner: aetinerio
+    owner: SachinHg
     name: lightqueue
   draft: false
   prerelease: auto
@@ -58,25 +58,25 @@ release:
     ### 📦 Installation
     
     ```bash
-    go get github.com/aetinerio/lightqueue@{{ .Tag }}
+    go get github.com/SachinHg/lightqueue@{{ .Tag }}
     ```
     
     ### 📖 Documentation
     
-    - [README](https://github.com/aetinerio/lightqueue#readme)
-    - [Examples](https://github.com/aetinerio/lightqueue/tree/main/examples)
-    - [API Documentation](https://pkg.go.dev/github.com/aetinerio/lightqueue)
+    - [README](https://github.com/SachinHg/lightqueue#readme)
+    - [Examples](https://github.com/SachinHg/lightqueue/tree/main/examples)
+    - [API Documentation](https://pkg.go.dev/github.com/SachinHg/lightqueue)
 
 dockers:
   - image_templates:
-      - "aetinerio/lightqueue:{{ .Tag }}"
-      - "aetinerio/lightqueue:latest"
+      - "sachinhg/lightqueue:{{ .Tag }}"
+      - "sachinhg/lightqueue:latest"
     dockerfile: Dockerfile
     build_flag_templates:
       - --label=org.opencontainers.image.title=LightQueue
       - --label=org.opencontainers.image.description=A lightweight message queue for Go
-      - --label=org.opencontainers.image.url=https://github.com/aetinerio/lightqueue
-      - --label=org.opencontainers.image.source=https://github.com/aetinerio/lightqueue
+      - --label=org.opencontainers.image.url=https://github.com/SachinHg/lightqueue
+      - --label=org.opencontainers.image.source=https://github.com/SachinHg/lightqueue
       - --label=org.opencontainers.image.version={{ .Version }}
       - --label=org.opencontainers.image.created={{ .Date }}
       - --label=org.opencontainers.image.revision={{ .FullCommit }}

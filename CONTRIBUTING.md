@@ -20,7 +20,7 @@ Thank you for your interest in contributing to LightQueue! This document provide
 
 3. **Add upstream remote**:
    ```bash
-   git remote add upstream https://github.com/aetinerio/lightqueue.git
+   git remote add upstream https://github.com/SachinHg/lightqueue.git
    ```
 
 4. **Install dependencies**:
